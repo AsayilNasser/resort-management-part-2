@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أسئلة إدارة المنتجعات من ص21 إلى ص71 من الطالبة أصايل ناصر المري</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap');
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+        input[type="radio"]:focus + div, button:focus {
+            outline: 2px solid #4f46e5;
+            outline-offset: 4px;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.2);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .option-label {
+            transition: all 0.2s ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <div aria-live="assertive" class="sr-only" id="aria-announcer"></div>
+
+    <header class="bg-indigo-900 text-white py-8 shadow-xl relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjIiIGZpbGw9IiNmZmYiLz48L3N2Zz4=')]"></div>
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <h1 class="text-2xl md:text-3xl font-black mb-2 tracking-tight leading-relaxed">أسئلة إدارة المنتجعات من ص21 إلى ص71 من الطالبة أصايل ناصر المري</h1>
+        </div>
+    </header>
+
+    <main class="flex-grow container mx-auto px-4 py-10 max-w-4xl flex flex-col items-center">
+        
+        <!-- شاشة الاختبار (تظهر مباشرة) -->
+        <div id="quiz-screen" class="bg-white rounded-3xl shadow-2xl p-6 md:p-10 w-full border border-gray-100 relative fade-in">
+            
+            <div class="flex justify-between items-center mb-8 pb-4 border-b-2 border-indigo-50">
+                <div class="bg-indigo-100 text-indigo-800 px-4 py-2 rounded-lg font-bold text-lg" aria-live="polite" id="question-counter">
+                    السؤال 1 / 80
+                </div>
+                <div class="text-gray-500 font-bold text-lg flex items-center gap-2">
+                    <svg class="w-6 h-6 text-yellow-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                    النقاط: <span id="score-display" class="text-gray-800 text-xl">0</span>
+                </div>
+            </div>
+
+            <!-- شريط التقدم -->
+            <div class="w-full bg-gray-200 rounded-full h-2.5 mb-8">
+              <div id="progress-bar" class="bg-indigo-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <fieldset id="question-container" class="mb-8 fade-in">
+                <legend id="question-text" class="text-2xl font-bold text-gray-900 mb-8 leading-relaxed"></legend>
+                <div id="options-container" class="grid gap-4">
+                    <!-- سيتم حقن الخيارات هنا -->
+                </div>
+            </fieldset>
+
+            <div id="feedback-container" class="hidden rounded-xl p-5 mb-8 text-lg font-bold border-2" aria-live="assertive">
+                <!-- التغذية الراجعة تظهر هنا -->
+            </div>
+
+            <div class="flex justify-end mt-4">
+                <button id="next-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white text-lg font-bold py-3 px-8 rounded-xl shadow-md transition-all hidden focus:outline-none">
+                    السؤال التالي &larr;
+                </button>
+                <button id="results-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white text-lg font-bold py-3 px-8 rounded-xl shadow-md transition-all hidden focus:outline-none">
+                    إنهاء وعرض النتيجة
+                </button>
+            </div>
+        </div>
+
+        <!-- شاشة النتيجة -->
+        <div id="result-screen" class="bg-white rounded-3xl shadow-2xl p-8 md:p-12 w-full text-center hidden fade-in border border-gray-100">
+            <div class="w-24 h-24 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg class="w-12 h-12 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>
+            </div>
+            <h2 class="text-4xl font-black text-gray-800 mb-2">تم الاختبار بنجاح!</h2>
+            <p class="text-xl text-gray-600 mb-8">النتيجة النهائية التي حققتها:</p>
+            
+            <div class="text-6xl font-black text-indigo-600 mb-4 tracking-tighter">
+                <span id="final-score"></span> <span class="text-3xl text-gray-400">/ 80</span>
+            </div>
+            
+            <button id="restart-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xl font-bold py-4 px-10 rounded-xl shadow-lg transition-all focus:outline-none mt-6">
+                إعادة الاختبار
+            </button>
+        </div>
+
+    </main>
+
+    <script>
+        const questions = [
+            { question: "يتم تصنيف المنتجعات بناءً على عدد النجوم إلى:", options: ["ثلاث فئات", "أربع فئات", "خمس فئات", "سبع فئات"], answer: 2 },
+            { question: "وفقاً لاشتراطات تصنيف المنتجعات، يتم التقييم بناءً على:", options: ["عدد الموظفين فقط", "البنية التحتية والفوقية ومستوى جودة الخدمات والتجهيزات", "الموقع الجغرافي فقط", "سعر الغرف فقط"], answer: 1 },
+            { question: "يُعرّف الهيكل التنظيمي للمنتجع بأنه:", options: ["البناء الذي يحدد التركيب الداخلي للمنشأة وتقسيم المهام", "سجل إيرادات ومصروفات المنتجع", "خطة التسويق السنوية", "قائمة الطعام في المنتجع"], answer: 0 },
+            { question: "الهيكل التنظيمي كبناء يعكس ترتيب الأقسام ويأخذ غالباً شكل:", options: ["بناء أفقي", "بناء هرمي على قمته مدير عام المنتجع", "بناء دائري", "بناء شبكي متداخل"], answer: 1 },
+            { question: "من العوامل التي تؤثر عند إعداد الهيكل التنظيمي لمنتجع:", options: ["الطابع العام للمنتجع وطاقته الاستيعابية فقط", "مستوى أداء العمالة، وحجم العمل، وطبيعة التجهيزات فقط", "عمر المنتجع فقط", "جميع ما سبق (الطابع، الحجم، الدرجة، طبيعة التجهيزات، أداء العمالة)"], answer: 3 },
+            { question: "قطاع الغرف (Rooms Division) في المنتجع يندرج تحته قسمي:", options: ["الحسابات والأمن", "المكاتب الأمامية والإشراف الداخلي", "التسويق والصيانة", "الأغذية والمشروبات"], answer: 1 },
+            { question: "تضم إدارة الموارد البشرية (Human Resources) أقساماً مثل:", options: ["الصيانة والهندسة", "شئون العاملين والتدريب", "المكاتب الأمامية والتليفونات", "المطبخ وخدمة الغرف"], answer: 1 },
+            { question: "ما هي الإدارة المستقلة التي تميز المنتجعات السياحية عن الفنادق وتقدم خدمات الرقص والألعاب؟", options: ["إدارة الترفيه (Recreation)", "إدارة الحسابات", "قسم المشتريات", "قسم التجهيز (Stewards)"], answer: 0 },
+            { question: "كم تبلغ نسبة الإيرادات التي يدرها قطاع الغرف (Rooms Division) من إجمالي إيرادات المنتجع تقريباً؟", options: ["25%", "40%", "65%", "90%"], answer: 2 },
+            { question: "ما هي الإدارة التي تعتبر مسؤولة عن إعطاء الانطباع الأول والأخير للعميل؟", options: ["إدارة التسويق", "إدارة الأمن", "إدارة الغرف (تحديداً المكاتب الأمامية)", "إدارة الأغذية والمشروبات"], answer: 2 },
+            { question: "يُعد قسم المكاتب الأمامية (Front Office) مركز العصب لعملية التشغيل؛ لأنه:", options: ["المسؤول عن طهي الطعام", "حلقة الاتصال الأولى والأخيرة بين النزلاء والإدارة", "الجهة الوحيدة التي تقبض الرواتب", "المسؤول عن صيانة الآلات"], answer: 1 },
+            { question: "من المهام الرئيسية لقسم المكاتب الأمامية:", options: ["تلقي طلبات الحجز وتسجيل النزيل", "عمليات مغادرة النزيل وتسوية الحساب", "حفظ بيانات العميل في الأرشيف (Guest History)", "جميع ما سبق"], answer: 3 },
+            { question: "حفظ بيانات النزلاء المغادرين للرجوع إليها كهدف تسويقي يُعرف بـ:", options: ["Payroll", "Guest History Record", "Walk-in guest", "Check-out procedures"], answer: 1 },
+            { question: "في الفنادق الخمس نجوم، كيف يكون حجم الإدارات التابعة لقسم المكاتب الأمامية؟", options: ["يقل تدريجياً", "يكون معدوماً", "يبلغ الحد الأقصى في العمل والأداء وتعدد الورديات", "يقتصر على موظف واحد"], answer: 2 },
+            { question: "أي من التالي لا يعتبر من الإدارات التابعة لقسم المكاتب الأمامية؟", options: ["قسم الحجز (Reservation)", "قسم الإشراف الداخلي (Housekeeping)", "صراف المكتب الأمامي (Cashier)", "قسم الخدمات الموحدة (Uniformed Services)"], answer: 1 },
+            { question: "يعتبر قسم الحجوزات (Reservation) مسؤولاً عن:", options: ["بيع الغرف الخالية للعملاء وتلبية رغباتهم قبل وصولهم", "تنظيف الغرف", "صيانة حمامات السباحة", "مراقبة الكاميرات الأمنية"], answer: 0 },
+            { question: "من مهام قسم الاستقبال (Front Desk):", options: ["استقبال النزلاء والترحيب بهم وتسليمهم المفاتيح", "عمل إجراءات المغادرة", "محاولة إقناع النزيل بغرفة أعلى سعراً", "جميع ما سبق"], answer: 3 },
+            { question: "النزيل الذي يأتي للمنتجع طالباً غرفة بدون حجز مسبق يُطلق عليه في قسم الاستقبال:", options: ["VIP guest", "Walk-in guest", "Late check-out guest", "Group guest"], answer: 1 },
+            { question: "محاولة موظف الاستقبال إقناع النزيل باستئجار غرفة أعلى سعراً من التي يريدها تسمى:", options: ["Suggestive selling (البيع الإيحائي)", "Discounting", "Overbooking", "Cancellation"], answer: 0 },
+            { question: "قسم الإشراف الداخلي يعتمد على قسم الاستقبال في:", options: ["تلقي تواريخ ومواعيد وصول الضيوف ومغادرتهم ورغبات الـ VIP", "استلام الرواتب", "توفير المواد الغذائية", "تحديد أسعار الغرف"], answer: 0 },
+            { question: "ما هو القسم الذي يُفضّل أن يقع في المنطقة الخلفية للمنتجع (بعيداً عن أنظار النزلاء) للحفاظ على الخصوصية والهدوء؟", options: ["قسم الاستقبال", "قسم التليفونات (Telephone Operator)", "عامل البوابة", "البارات"], answer: 1 },
+            { question: "موظفو أي قسم يُعتبرون (العين الساهرة) للمنتجع لكونهم يتجولون في جميع أنحائه وعلى اتصال مباشر بقسم الأمن؟", options: ["المطبخ", "قسم الخدمات الموحدة (Uniformed Services)", "الحسابات", "شئون العاملين"], answer: 1 },
+            { question: "أي من الوظائف التالية تتبع قسم الخدمات الموحدة (Uniformed Services)؟", options: ["الشيف العمومي", "صراف المكتب الأمامي", "حامل الحقائب (Bell man) وعامل البوابة (Door Man)", "مندوب المشتريات"], answer: 2 },
+            { question: "من واجبات حامل الحقائب (Bell man):", options: ["طهي العشاء", "حمل أمتعة النزلاء وتوصيلها إلى الغرفة عند الوصول أو للسيارة عند المغادرة", "تسوية حسابات النزلاء المالية", "عمل الميزانية العمومية"], answer: 1 },
+            { question: "يقوم بالإشراف على مجموعة العاملين في قسم الخدمات الموحدة شخص يسمى:", options: ["Executive Chef", "Bell Captain", "Front Office Manager", "Security Officer"], answer: 1 },
+            { question: "تسوية حسابات النزلاء عند مغادرتهم، والتعامل مع صناديق الأمانات، وتبديل العملات، هي من مسؤوليات:", options: ["صراف المكاتب الأمامية (Front Office Cashier)", "حامل الحقائب", "السنترال", "طاقم المطبخ"], answer: 0 },
+            { question: "أي قسم بالمنتجع يعتبر صاحب أكبر نسبة من العمالة نظراً لكبر حجم العمل الذي يقع على عاتقه؟", options: ["قسم الموارد البشرية", "قسم الإشراف الداخلي (Housekeeping)", "قسم التسويق", "قسم التليفونات"], answer: 1 },
+            { question: "من مهام قسم الإشراف الداخلي:", options: ["نظافة غرف النزلاء والمناطق العامة", "توفير البياضات والمفروشات والأزياء الموحدة للعاملين", "الإبلاغ عن الإصلاحات المطلوبة", "جميع ما سبق"], answer: 3 },
+            { question: "تحت مظلة قسم الإشراف الداخلي في المنتجعات الكبرى يقع أيضاً الإشراف على:", options: ["المغسلة لغسل بياضات المنتجع وملابس النزلاء", "مرآب السيارات", "كازينو القمار", "عيادة المنتجع الطبية"], answer: 0 },
+            { question: "كم تبلغ نسبة مبيعات قطاع الأغذية والمشروبات من إجمالي إيرادات المنتجع كقاعدة عامة؟", options: ["أكثر من 25% (وقد تصل إلى 70-80% في منتجعات الحفلات)", "10% فقط", "90% في جميع المنتجعات", "صفر%"], answer: 0 },
+            { question: "الشخص الذي يرأس طاقم المطبخ في قسم الأغذية والمشروبات يُسمى:", options: ["Bars Manager", "Executive Chef (الشيف العمومي)", "Room Service Manager", "Chief Steward"], answer: 1 },
+            { question: "القسم المسؤول عن أعمال التحضير والتجهيز وغسيل أدوات المطبخ والمطاعم هو:", options: ["Banquet", "Stewards (الاستيوارد)", "Room Service", "Front Desk"], answer: 1 },
+            { question: "إمداد الأقسام المختلفة للمنتجع بالعناصر البشرية وإجراء المقابلات هي من مهام إدارة:", options: ["الأمن", "الموارد البشرية (Human Resources)", "التسويق والمبيعات", "الحسابات"], answer: 1 },
+            { question: "كيف يتعامل قسم الموارد البشرية مع نقص الكفاءة لدى بعض العاملين الجدد؟", options: ["يفصلهم فوراً", "يتجاهل الأمر", "يضع برامج ودورات تدريبية للرفع من كفاءتهم وتعريفهم بسياسات المنتجع", "يخصم من رواتبهم"], answer: 2 },
+            { question: "يجب على العاملين في قسم الموارد البشرية أن يكونوا على علم تام بـ:", options: ["طرق طهي الطعام", "قوانين العمل، التأمينات الاجتماعية، ولوائح الجزاءات", "صيانة محركات السيارات", "أسعار العملات الأجنبية يومياً"], answer: 1 },
+            { question: "من مهام إدارة الموارد البشرية أيضاً الإشراف على:", options: ["تنظيف الغرف", "العيادة الطبية الخاصة بالمنتجع", "المغسلة", "نظام الحجز الآلي للغرف"], answer: 1 },
+            { question: "الإدارة المسؤولة عن دراسة السوق، وتحديد نقاط قوة المنافسين، وعمل حملات ترويجية لجذب العملاء هي:", options: ["إدارة التسويق والمبيعات (Marketing & Sales)", "إدارة الهندسة والصيانة", "الإشراف الداخلي", "إدارة الترفيه"], answer: 0 },
+            { question: "من مهام إدارة التسويق والمبيعات خلال فترات الكساد (Low Season):", options: ["إغلاق المنتجع", "عمل حملات ترويجية للمؤسسة واستخدام التسويق الإلكتروني", "زيادة أسعار الغرف", "الاستغناء عن جميع الموظفين"], answer: 1 },
+            { question: "التعاقد مع شركات السياحة ووكالات السفر للقيام بحجوزات المجموعات السياحية الكبيرة يقع ضمن مهام:", options: ["قسم المشتريات", "إدارة الأمن", "إدارة التسويق والمبيعات", "الشيف العمومي"], answer: 2 },
+            { question: "من مهام إدارة الحسابات (Accounting):", options: ["طهي وجبات الموظفين", "تسجيل العمليات المالية وإعداد الميزانية التقديرية وتجهيز رواتب العاملين (Payroll)", "تنظيم الحفلات الراقصة", "استقبال النزلاء في المطار"], answer: 1 },
+            { question: "أي من الأقسام التالية يتبع إدارة الحسابات (فنياً أو إدارياً)؟", options: ["قسم المشتريات ومراقب التكاليف وصرافو المكاتب الأمامية", "قسم الحجوزات", "قسم الترفيه", "قسم البارات"], answer: 0 },
+            { question: "الإدارة المسؤولة عن مراقبة مداخل ومخارج المنتجع، وحماية الأصول من السرقة والضياع هي:", options: ["الهندسة", "الأمن (Security)", "الإشراف الداخلي", "المكاتب الأمامية"], answer: 1 },
+            { question: "من مسؤوليات قسم الأمن في حالة نشوب حريق:", options: ["مراقبة الحريق عن بعد", "عمل خطط مكافحة وتدريب العاملين على الإخلاء وتوزيع الأدوار في حالات الطوارئ", "فصل التيار الكهربائي عن المدينة بأكملها", "الاتصال بالتسويق للترويج للحدث"], answer: 1 },
+            { question: "تفتيش العاملين المشكوك في أمورهم أثناء مغادرة المنتجع يعتبر من صلاحيات:", options: ["الضيوف", "قسم المبيعات", "قسم الأمن", "عامل المصعد"], answer: 2 },
+            { question: "ما هو القسم الذي يُعنى بتنظيم العروض الفلكلورية، الرياضات الشاطئية، والألعاب المائية (الأنيميشن)؟", options: ["إدارة الحسابات", "إدارة الترفيه والترويح (Animation & Recreation)", "قسم الصيانة", "قسم الاستقبال"], answer: 1 },
+            { question: "توفير مناطق لعب للأطفال (Kids area) وتنظيم أنشطة اليوجا يعتبر ضمن أنشطة:", options: ["إدارة الموارد البشرية", "إدارة التسويق", "إدارة الترفيه", "قسم المشتريات"], answer: 2 },
+            { question: "تُعرّف الإدارة بشكل شامل بأنها:", options: ["نشاط إنساني منظم يهدف لتحقيق أهداف كمية أو كيفية من خلال الاستغلال الأمثل للموارد المتاحة", "عملية شراء وبيع فقط", "إعطاء الأوامر دون متابعة", "تصميم المباني"], answer: 0 },
+            { question: "هل الإدارة علم أم فن؟", options: ["علم فقط (نظريات وحسابات)", "فن فقط (موهبة شخصية)", "مزيج من العلم (يعتمد على الأسلوب العلمي كالتخطيط) والفن (يعتمد على المهارات والقدرات الشخصية)", "لا علم ولا فن"], answer: 2 },
+            { question: "لماذا تُعتبر الإدارة (فناً) بجانب كونها (علماً)؟", options: ["لأنها تعتمد على القوانين الرياضية فقط", "لأنها تحتاج لمهارات سلوكية وقيادية وسرعة بديهة للتعامل مع العنصر البشري والمواقف الإنسانية", "لأنها تتطلب الرسم والتلوين", "لأن كل المديرين يولدون متعلمين"], answer: 1 },
+            { question: "العالم الذي عرّف الإدارة بأنها (المعرفة الصحيحة لما يجب أن يقوم به الأفراد ثم التأكد من أنهم يفعلونه بأحسن الطرق وأقل التكلفة) هو:", options: ["هنري فايول", "فريدريك تايلور", "ألبرت أينشتاين", "آدم سميث"], answer: 1 },
+            { question: "من هو صاحب النظرية العلمية للإدارة (أبو نظرية الإدارة) الذي وضع المبادئ الأربعة عشر؟", options: ["فريدريك تايلور", "هنري فايول", "ديفيد ريكاردو", "ماكس فيبر"], answer: 1 },
+            { question: "مبدأ (تقسيم العمل) عند هنري فايول يعني:", options: ["تجميع كل المهام لشخص واحد", "تقسيم العمل الكلي إلى وحدات أو أقسام وتوزيعها في شكل واجبات واختصاصات لتسهيل التنفيذ", "تقسيم الرواتب بالتساوي", "تقسيم المنتجع إلى مباني متعددة"], answer: 1 },
+            { question: "وفقاً لمبدأ (المساواة بين السلطة والمسؤولية)، يجب أن تكون المسؤولية المفوضة للفرد:", options: ["أكبر من سلطته", "أقل من سلطته", "مساوية لحجم السلطة المخولة له", "لا علاقة لها بالسلطة"], answer: 2 },
+            { question: "يشير مبدأ (النظام واحترام الانضباط) إلى:", options: ["طاعة المرؤوسين لرؤسائهم بشرط أن تؤدى الإدارة دورها من خلال القيادة الجيدة", "العمل بدون قواعد", "تطبيق عقوبات صارمة بدون توجيه", "الفوضى الخلاقة"], answer: 0 },
+            { question: "مبدأ (وحدة الأوامر - Unity of Command) يعني:", options: ["أن يتلقى الموظف أوامره من عدة مدراء في نفس الوقت", "ألا يتسلم الموظف الأوامر والتوجيهات من أكثر من رئيس واحد لمنع الازدواجية والفوضى", "أن يعطي الموظف الأوامر لنفسه", "أن تكون الأوامر مكتوبة فقط"], answer: 1 },
+            { question: "ما الذي يقصده مبدأ (وحدة التوجيه - Unity of Direction)؟", options: ["توجيه السياح لغرفهم", "أن يكون هناك اندماج بين أجزاء المنظمة لمواصلة التنسيق والتعاون الجماعي لتحقيق أهداف الكلية", "توجيه العاملين لمواقف السيارات", "تقسيم الأهداف إلى أجزاء غير مترابطة"], answer: 1 },
+            { question: "ماذا يقتضي مبدأ (إخضاع الاهتمامات الفردية للاهتمامات العامة)؟", options: ["أن تطغى مصلحة الفرد على المنظمة", "إلغاء الحوافز الشخصية تماماً", "يجب التخلي عن المصلحة الشخصية من أجل المصلحة العامة للمنظمة إذا تعارضا", "أن يكون لكل موظف أهداف تعاكس أهداف الشركة"], answer: 2 },
+            { question: "في تصميم المرافق الترفيهية للمنتجعات (صفحة 64)، يجب أن لا تقل مساحة المسبح (الخارجي أو الداخلي) عن:", options: ["100 متر مربع", "200 متر مربع", "300 متر مربع", "500 متر مربع"], answer: 2 },
+            { question: "مساحة الملعب المخصص للأطفال (خارجي أو داخلي) في المنتجعات يجب أن لا تقل عن:", options: ["20 متر مربع", "50 متر مربع", "100 متر مربع", "150 متر مربع"], answer: 1 },
+            { question: "مساحة الملعب متعدد الاستخدامات (تنس أرضي أو طائرة) يجب أن لا تقل عن:", options: ["100 متر مربع", "150 متر مربع", "200 متر مربع", "250 متر مربع"], answer: 3 },
+            { question: "حسب الاشتراطات البيئية والصحية للمنتجعات، في حالة عدم وجود خطوط صرف صحي عمومية، يجب:", options: ["تصريف المياه في البحر", "توفير محطة معالجة للمنشأة", "الاعتماد على سيارات الشفط فقط", "تجاهل الأمر"], answer: 1 },
+            { question: "كيف يجب تجميع القمامة في المنتجعات حفاظاً على البيئة؟", options: ["رميها في مكان واحد", "توفير غرفة مبردة للقمامة العضوية وأخرى غير مبردة للقمامة الجافة", "حرقها يومياً", "دفنها بجوار المنتجع"], answer: 1 },
+            { question: "يعرف (التسويق الفندقي) بأنه:", options: ["طباعة الإعلانات فقط", "الجهود التي تبذلها المنشآت الفندقية للتعرف على الأسواق السياحية والتأثير فيها بهدف زيادة نسبة الإشغال", "شراء الخضروات من السوق", "توزيع هدايا مجانية فقط"], answer: 1 },
+            { question: "من أهداف التسويق الفندقي:", options: ["تنشيط حركة المبيعات وتحديد الأسواق المحتملة", "إيجاد علاقات عامة جيدة مع الجهات الحكومية والشركات", "دراسة استراتيجيات المنافسين وبحث شكاوى النزلاء", "جميع ما سبق"], answer: 3 },
+            { question: "يعتمد النشاط التسويقي على ما يُطلق عليه (المزيج التسويقي 4Ps)، وهي:", options: ["المنتج، السعر، المكان (التوزيع)، الترويج", "التخطيط، التنظيم، التوجيه، الرقابة", "الاستقبال، الحجز، المغسلة، المطعم", "القوة، الضعف، الفرص، التهديدات"], answer: 0 },
+            { question: "أي من عناصر المزيج التسويقي يشمل (الخدمات والمنتجات المحسوسة والملموسة) التي تقدمها المنشأة؟", options: ["السعر (Price)", "الترويج (Promotion)", "المنتج (Product)", "المكان (Place)"], answer: 2 },
+            { question: "يشمل عنصر (السعر - Price) في المزيج التسويقي:", options: ["تحديد موقع المنتجع", "سياسات التسعير وطرق التخفيضات الممكن عرضها على العملاء", "حملات الدعاية في التلفزيون", "العلامة التجارية"], answer: 1 },
+            { question: "عنصر (المكان - Place/Distribution) في المزيج التسويقي الفندقي يهتم بـ:", options: ["موقع المنتجع وتوافر وسائل المواصلات للوصول إليه ومنافذ بيع الخدمة (كالوكالات السياحية)", "تصميم الغرف", "تحديد أسعار الوجبات", "اسم المنتجع"], answer: 0 },
+            { question: "عنصر (الترويج - Promotion) يشمل:", options: ["تحديد التكلفة الفعلية للوجبة", "وسائل الدعاية والإعلان لتوصيل المنتج والخدمة إلى المستهلك", "اختيار ألوان فرش الغرف", "توظيف العمالة"], answer: 1 },
+            { question: "بالنسبة لـ (تصميم المنتج الفندقي)، يجب أن يراعي:", options: ["تقليد المنافسين بحذافيره", "دراسة احتياجات ورغبات الشرائح السياحية وتوفير الخدمات بما يتفق مع إمكانيات المنتجع", "رغبات الإدارة دون النظر للنزيل", "تقليل التكلفة حتى لو انخفضت الجودة"], answer: 1 },
+            { question: "العلامة التجارية (Brand Name) في الفنادق (مثل هيلتون، شيراتون، ماريوت) تُعد:", options: ["غير مهمة للعميل", "عاملاً حاسماً في قرار الشراء وتعتبر وسيلة جذب بحد ذاتها بناءً على شهرتها السابقة", "مجرد اسم للترخيص الحكومي", "تزيد من تكلفة الإعلان بلا فائدة"], answer: 1 },
+            { question: "لماذا يختلف تسعير الخدمات الفندقية عن السلع المادية المحسوسة الأخرى؟", options: ["لأن الفنادق لا تدفع ضرائب", "بسبب التعقيد والتداخل بين الخدمات الفندقية المختلفة مما يصعب معه قياس التكلفة بدقة أحياناً", "لأن السياح لا يهتمون بالسعر", "لأن التسعير ثابت دولياً"], answer: 1 },
+            { question: "طريقة التسعير التي تعتمد على إضافة مبلغ معين يمثل الربح المراد تحقيقه فوق إجمالي تكاليف إنتاج السلعة الفندقية تُسمى:", options: ["طريقة السعر التنافسي", "الطريقة التقديرية", "طريقة هامش الربح", "التسعير النفسي"], answer: 2 },
+            { question: "طريقة (السعر التنافسي) في تحديد الأسعار الفندقية تعتمد على:", options: ["تكلفة المواد الخام فقط", "تحديد السعر تبعاً لظروف السوق ومدى ملاءمة السعر للعملاء والمنافسين", "تخمين السعر عشوائياً", "رغبة الشيف العمومي"], answer: 1 },
+            { question: "ما المقصود بـ (تنشيط المبيعات - Sales Promotion)؟", options: ["فصل الموظفين غير الأكفاء", "أنشطة تُستخدم كحافز مباشر لتشجيع شراء الخدمة مثل الخصومات والكوبونات وبطاقات الولاء", "شراء إعلانات تلفزيونية بملايين الدولارات", "نقل المنتجع لموقع آخر"], answer: 1 },
+            { question: "يُعرّف (الإعلان - Advertising) بأنه:", options: ["تقديم هدايا تذكارية للنزلاء", "نشاط يهدف لتنشيط المبيعات عبر وسائل مقروءة، مسموعة، ومرئية مقابل مبلغ مالي", "البيع وجهاً لوجه", "تصميم شعار المنتجع"], answer: 1 },
+            { question: "من شروط (الإعلان الجيد):", options: ["أن يكون موجهاً للعملاء الحاليين والمرتقبين في آن واحد", "التركيز على فكرة بيعية واحدة وبساطة التصميم", "الصدق في البيانات وقوة الإقناع", "جميع ما سبق"], answer: 3 },
+            { question: "تُعد (العمالة الفندقية) أحد عناصر المزيج التسويقي الموسّع؛ لأن نجاح العمل الفندقي يعتمد عليها في:", options: ["تنظيف الغرف فقط", "تحقيق رغبات السائحين وتقديم مستوى عالٍ من الخدمة مما يتطلب التدريب الجيد", "حساب الضرائب", "التواصل مع الموردين فقط"], answer: 1 },
+            { question: "مقومات نجاح التسويق الفندقي تشمل (التصميم المناسب للخدمة الفندقية)، وهذا يعني:", options: ["استحداث خدمات تلائم الطلب السياحي لأنه لا يمكن تقديم خدمات لا يرغبها النزيل", "بناء منتجع بألوان زاهية فقط", "تجاهل أبحاث السوق", "توفير غرف صغيرة لزيادة العدد"], answer: 0 },
+            { question: "وفقاً لمبادئ الإدارة الفعالة، توفير الأماكن والأدوات للرياضات الشاطئية والمائية يقع تحت مسؤولية أي إدارة بالمقام الأول؟", options: ["التسويق", "إدارة الترفيه (Recreation)", "إدارة الأغذية والمشروبات", "الأمن"], answer: 1 },
+            { question: "من هو العالم الذي صاغ نظرية (العملية الإدارية) وركز على مبدأ (الانضباط) و(وحدة التوجيه)؟", options: ["هنري فايول", "بيتر دراكر", "ستيف جوبز", "بيل جيتس"], answer: 0 },
+            { question: "حينما يقوم موظف الاستقبال بتسجيل إجراءات النزيل بسرعة ودقة، فهو يساهم بشكل مباشر في دعم:", options: ["إدارة المشتريات", "الرضا العام والانطباع الإيجابي للعميل، وهو جوهر التسويق الداخلي", "تكلفة البياضات", "خطة الإخلاء للأمن"], answer: 1 }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const nextBtn = document.getElementById('next-btn');
+        const resultsBtn = document.getElementById('results-btn');
+        const restartBtn = document.getElementById('restart-btn');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const feedbackContainer = document.getElementById('feedback-container');
+        const questionCounter = document.getElementById('question-counter');
+        const scoreDisplay = document.getElementById('score-display');
+        const progressBar = document.getElementById('progress-bar');
+        const ariaAnnouncer = document.getElementById('aria-announcer');
+
+        function loadQuestion() {
+            feedbackContainer.classList.add('hidden');
+            feedbackContainer.classList.remove('bg-emerald-100', 'text-emerald-800', 'border-emerald-300', 'bg-red-100', 'text-red-800', 'border-red-300');
+            nextBtn.classList.add('hidden');
+            resultsBtn.classList.add('hidden');
+            optionsContainer.innerHTML = '';
+            
+            const currentQuestion = questions[currentQuestionIndex];
+            
+            questionCounter.textContent = `السؤال ${currentQuestionIndex + 1} من ${questions.length}`;
+            questionText.textContent = currentQuestion.question;
+            progressBar.style.width = `${((currentQuestionIndex) / questions.length) * 100}%`;
+            
+            announceToSR(`السؤال ${currentQuestionIndex + 1}: ${currentQuestion.question}`);
+
+            currentQuestion.options.forEach((option, index) => {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'relative option-wrapper';
+
+                const input = document.createElement('input');
+                input.type = 'radio';
+                input.name = 'quiz-option';
+                input.id = `option-${index}`;
+                input.value = index;
+                input.className = 'sr-only'; 
+
+                const label = document.createElement('label');
+                label.htmlFor = `option-${index}`;
+                label.className = 'option-label block w-full p-5 border-2 border-gray-200 rounded-xl cursor-pointer hover:bg-indigo-50 hover:border-indigo-300 text-lg text-gray-700 bg-white shadow-sm';
+                label.textContent = option;
+
+                input.addEventListener('change', () => handleSelection(index, wrapper));
+
+                wrapper.appendChild(input);
+                wrapper.appendChild(label);
+                optionsContainer.appendChild(wrapper);
+            });
+
+            questionText.setAttribute('tabindex', '-1');
+            questionText.focus();
+        }
+
+        function handleSelection(selectedIndex, selectedWrapper) {
+            const allInputs = document.querySelectorAll('input[name="quiz-option"]');
+            allInputs.forEach(input => input.disabled = true);
+
+            const currentQuestion = questions[currentQuestionIndex];
+            const isCorrect = selectedIndex === currentQuestion.answer;
+            const labels = optionsContainer.querySelectorAll('label');
+
+            feedbackContainer.classList.remove('hidden');
+
+            if (isCorrect) {
+                score++;
+                scoreDisplay.textContent = score;
+                const activeLabel = selectedWrapper.querySelector('label');
+                activeLabel.classList.replace('border-gray-200', 'border-emerald-500');
+                activeLabel.classList.replace('hover:border-indigo-300', 'border-emerald-500');
+                activeLabel.classList.add('bg-emerald-50', 'text-emerald-900', 'shadow-md');
+                
+                feedbackContainer.classList.add('bg-emerald-100', 'text-emerald-800', 'border-emerald-300');
+                feedbackContainer.innerHTML = `<span class="flex items-center gap-2"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> إجابة صحيحة</span>`;
+                announceToSR("إجابة صحيحة");
+            } else {
+                const activeLabel = selectedWrapper.querySelector('label');
+                activeLabel.classList.replace('border-gray-200', 'border-red-500');
+                activeLabel.classList.replace('hover:border-indigo-300', 'border-red-500');
+                activeLabel.classList.add('bg-red-50', 'text-red-900');
+                
+                const correctLabel = labels[currentQuestion.answer];
+                correctLabel.classList.replace('border-gray-200', 'border-emerald-500');
+                correctLabel.classList.add('bg-emerald-50', 'text-emerald-900');
+                
+                feedbackContainer.classList.add('bg-red-100', 'text-red-800', 'border-red-300');
+                feedbackContainer.innerHTML = `<span class="flex items-start gap-2"><svg class="w-6 h-6 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg> <div>إجابة خاطئة.<br> <span class="block mt-1 text-red-900">الصواب هو: <strong>${currentQuestion.options[currentQuestion.answer]}</strong></span></div></span>`;
+                announceToSR(`إجابة خاطئة. الصواب هو ${currentQuestion.options[currentQuestion.answer]}`);
+            }
+
+            progressBar.style.width = `${((currentQuestionIndex + 1) / questions.length) * 100}%`;
+
+            if (currentQuestionIndex < questions.length - 1) {
+                nextBtn.classList.remove('hidden');
+                nextBtn.focus();
+            } else {
+                resultsBtn.classList.remove('hidden');
+                resultsBtn.focus();
+            }
+        }
+
+        nextBtn.addEventListener('click', () => {
+            currentQuestionIndex++;
+            loadQuestion();
+        });
+
+        resultsBtn.addEventListener('click', () => {
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+            showResults();
+        });
+
+        restartBtn.addEventListener('click', () => {
+            currentQuestionIndex = 0;
+            score = 0;
+            scoreDisplay.textContent = '0';
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+            loadQuestion();
+        });
+
+        function showResults() {
+            const finalScoreElement = document.getElementById('final-score');
+            finalScoreElement.textContent = score;
+            
+            announceToSR(`اكتمل الاختبار. نتيجتك هي ${score} من 80.`);
+            
+            document.querySelector('#result-screen h2').setAttribute('tabindex', '-1');
+            document.querySelector('#result-screen h2').focus();
+        }
+
+        function announceToSR(message) {
+            ariaAnnouncer.textContent = message;
+            setTimeout(() => {
+                ariaAnnouncer.textContent = '';
+            }, 1000);
+        }
+
+        // تشغيل الاختبار فوراً عند تحميل الصفحة
+        window.onload = loadQuestion;
+    </script>
+</body>
+</html>
